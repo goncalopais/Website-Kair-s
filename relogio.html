@@ -4,21 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Detalhe do relógio: imagem, ficha técnica, estado, preço e proposta.">
-  <title>Rolex Submariner Date | Kairós</title>
+  <title>Relógio | Kairós</title>
+  <link rel="icon" href="img/favicon-32.png" type="image/png">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@200;400;600;700&display=swap">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;600&display=swap">
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/menu.js" defer></script>
+  <script src="js/moeda.js" defer></script>
+  <script src="js/favoritos.js" defer></script>
   <script src="js/relogios.js" defer></script>
   <script src="js/relogio.js" defer></script>
+  <script src="js/proposta.js" defer></script>
 </head>
 <body>
+  <a href="#conteudo" class="saltar">Saltar para o conteúdo</a>
 
   <!-- Cabeçalho -->
   <header class="cabecalho" id="topo">
     <div class="contentor cabecalho__interior">
-      <a href="index.html" class="logo" aria-label="Kairós, página inicial">
+      <a href="index.html" class="logo">
         <svg class="logo__simbolo" viewBox="-80 -80 160 160" aria-hidden="true">
           <circle r="74" fill="none" stroke="#c9a961" stroke-width="3"/>
           <g stroke="#c9a961" stroke-width="2.4"><line x1="0.0" y1="-58.0" x2="0.0" y2="-66.0"/><line x1="29.0" y1="-50.2" x2="33.0" y2="-57.2"/><line x1="50.2" y1="-29.0" x2="57.2" y2="-33.0"/><line x1="58.0" y1="-0.0" x2="66.0" y2="-0.0"/><line x1="50.2" y1="29.0" x2="57.2" y2="33.0"/><line x1="29.0" y1="50.2" x2="33.0" y2="57.2"/><line x1="0.0" y1="58.0" x2="0.0" y2="66.0"/><line x1="-29.0" y1="50.2" x2="-33.0" y2="57.2"/><line x1="-50.2" y1="29.0" x2="-57.2" y2="33.0"/><line x1="-58.0" y1="0.0" x2="-66.0" y2="0.0"/><line x1="-50.2" y1="-29.0" x2="-57.2" y2="-33.0"/><line x1="-29.0" y1="-50.2" x2="-33.0" y2="-57.2"/></g>
@@ -30,12 +37,20 @@
         <span>
           <span class="logo__nome">KAIRÓS</span>
           <span class="logo__assinatura">ALTA RELOJOARIA</span>
+          <span class="visualmente-oculto">(página inicial)</span>
         </span>
       </a>
 
-      <button type="button" class="menu-botao" id="menu-botao" aria-expanded="false" aria-controls="menu-principal">
-        <span id="menu-icone" aria-hidden="true">☰</span> Menu
-      </button>
+      <div class="cabecalho__acoes">
+        <a href="catalogo.html?favoritos=1" class="cabecalho__favoritos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.8 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.3 0 5.6 3.2 4.4 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+          <span class="visualmente-oculto">Favoritos:</span>
+          <span id="contador-favoritos">0</span>
+        </a>
+        <button type="button" class="menu-botao" id="menu-botao" aria-expanded="false" aria-controls="menu-principal">
+          <span id="menu-icone" aria-hidden="true">☰</span> Menu
+        </button>
+      </div>
 
       <nav class="navegacao" id="menu-principal" aria-label="Navegação principal">
         <ul class="menu">
@@ -50,7 +65,7 @@
     </div>
   </header>
 
-  <main class="contentor">
+  <main id="conteudo" class="contentor">
     <nav class="trilho" aria-label="Trilho de navegação">
       <a href="index.html">Início</a> / <a href="catalogo.html">Catálogo</a> / <span id="trilho-nome">Rolex Submariner Date</span>
     </nav>
@@ -60,13 +75,30 @@
       <article class="artigo">
         <p class="etiqueta" id="marca">Rolex</p>
         <h1 id="modelo">Submariner Date</h1>
-        <p class="preco-grande" id="preco">13 900 €</p>
+        <div class="preco-linha">
+          <p class="preco-grande" id="preco">13 900 €</p>
+          <div class="campo campo--compacto">
+            <label for="moeda">Moeda</label>
+            <select id="moeda" name="moeda">
+              <option value="EUR">Euro (€)</option>
+              <option value="USD">Dólar (US$)</option>
+              <option value="CHF">Franco suíço (CHF)</option>
+            </select>
+          </div>
+        </div>
+        <p class="nota-cambio" id="nota-cambio">Preços em euros.</p>
         <p class="texto-suave">IVA incluído (regime da margem) · Envio segurado gratuito em Portugal</p>
+        <button type="button" class="botao botao-favorito botao-favorito--texto" id="favorito" data-id="rolex-submariner-date" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.8 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.3 0 5.6 3.2 4.4 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+          <span class="botao-favorito__texto">Guardar nos favoritos</span>
+        </button>
 
         <figure class="figura">
-          <img src="img/relogios/rolex-submariner-date.svg" id="imagem"
-               alt="Ilustração do relógio Rolex Submariner Date"
-               width="400" height="400">
+          <img src="img/relogios/rolex-submariner-date-800.webp" id="imagem"
+               srcset="img/relogios/rolex-submariner-date-400.webp 400w, img/relogios/rolex-submariner-date-800.webp 800w"
+               sizes="(min-width: 1024px) 700px, 100vw"
+               alt="Fotografia do relógio Rolex Submariner Date"
+               width="800" height="800" fetchpriority="high">
           <figcaption id="legenda">Rolex Submariner Date, referência 126610LN, de 2021.</figcaption>
         </figure>
 
@@ -109,7 +141,7 @@
             Respondemos em 24 horas.
           </p>
 
-          <form class="formulario" action="relogio.html" method="get">
+          <form class="formulario" id="form-proposta" action="proposta.php" method="post" novalidate>
             <input type="hidden" name="id" id="campo-relogio" value="rolex-submariner-date">
 
             <fieldset class="grupo">
@@ -143,9 +175,9 @@
               <div class="grelha-campos">
                 <div class="campo">
                   <label for="valor">Valor proposto (€) <span class="obrigatorio" aria-hidden="true">*</span></label>
-                  <input type="number" id="valor" name="valor" min="1000" step="50"
+                  <input type="number" id="valor" name="valor" min="1000" step="1"
                          placeholder="Preço pedido: 13 900 €" required aria-describedby="ajuda-valor">
-                  <small class="ajuda" id="ajuda-valor">Indique um valor a partir de 1000 €.</small>
+                  <small class="ajuda" id="ajuda-valor">Indique um valor em euros.</small>
                 </div>
 
                 <div class="campo">
@@ -178,17 +210,18 @@
             </fieldset>
 
             <div class="formulario__acoes">
-              <button type="submit" class="botao botao--escuro">Enviar proposta</button>
-              <button type="reset" class="botao">Limpar</button>
+              <button type="submit" class="botao botao--escuro" id="enviar-proposta">Enviar proposta</button>
+              <button type="reset" class="botao botao--secundario">Limpar</button>
             </div>
           </form>
+          <p class="mensagem" id="mensagem-proposta" role="status" aria-live="polite" hidden></p>
         </section>
       </article>
 
       <!-- Ficha técnica -->
       <aside class="lateral">
-        <img src="img/relogios/rolex-submariner-date.svg" id="imagem-lateral"
-             alt="" class="lateral__imagem" width="400" height="400">
+        <img src="img/relogios/rolex-submariner-date-400.webp" id="imagem-lateral"
+             alt="" class="lateral__imagem" width="400" height="400" loading="lazy">
         <h2>Ficha técnica</h2>
 
         <div class="tabela-wrapper">

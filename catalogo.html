@@ -5,20 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Catálogo de relógios de alta relojoaria em segunda mão, com pesquisa e filtros.">
   <title>Catálogo | Kairós</title>
+  <link rel="icon" href="img/favicon-32.png" type="image/png">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@200;400;600;700&display=swap">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;600&display=swap">
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/menu.js" defer></script>
+  <script src="js/moeda.js" defer></script>
+  <script src="js/favoritos.js" defer></script>
   <script src="js/relogios.js" defer></script>
   <script src="js/catalogo.js" defer></script>
 </head>
 <body>
+  <a href="#conteudo" class="saltar">Saltar para o conteúdo</a>
 
   <!-- Cabeçalho -->
   <header class="cabecalho" id="topo">
     <div class="contentor cabecalho__interior">
-      <a href="index.html" class="logo" aria-label="Kairós, página inicial">
+      <a href="index.html" class="logo">
         <svg class="logo__simbolo" viewBox="-80 -80 160 160" aria-hidden="true">
           <circle r="74" fill="none" stroke="#c9a961" stroke-width="3"/>
           <g stroke="#c9a961" stroke-width="2.4"><line x1="0.0" y1="-58.0" x2="0.0" y2="-66.0"/><line x1="29.0" y1="-50.2" x2="33.0" y2="-57.2"/><line x1="50.2" y1="-29.0" x2="57.2" y2="-33.0"/><line x1="58.0" y1="-0.0" x2="66.0" y2="-0.0"/><line x1="50.2" y1="29.0" x2="57.2" y2="33.0"/><line x1="29.0" y1="50.2" x2="33.0" y2="57.2"/><line x1="0.0" y1="58.0" x2="0.0" y2="66.0"/><line x1="-29.0" y1="50.2" x2="-33.0" y2="57.2"/><line x1="-50.2" y1="29.0" x2="-57.2" y2="33.0"/><line x1="-58.0" y1="0.0" x2="-66.0" y2="0.0"/><line x1="-50.2" y1="-29.0" x2="-57.2" y2="-33.0"/><line x1="-29.0" y1="-50.2" x2="-33.0" y2="-57.2"/></g>
@@ -30,12 +36,20 @@
         <span>
           <span class="logo__nome">KAIRÓS</span>
           <span class="logo__assinatura">ALTA RELOJOARIA</span>
+          <span class="visualmente-oculto">(página inicial)</span>
         </span>
       </a>
 
-      <button type="button" class="menu-botao" id="menu-botao" aria-expanded="false" aria-controls="menu-principal">
-        <span id="menu-icone" aria-hidden="true">☰</span> Menu
-      </button>
+      <div class="cabecalho__acoes">
+        <a href="catalogo.html?favoritos=1" class="cabecalho__favoritos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.8 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.3 0 5.6 3.2 4.4 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+          <span class="visualmente-oculto">Favoritos:</span>
+          <span id="contador-favoritos">0</span>
+        </a>
+        <button type="button" class="menu-botao" id="menu-botao" aria-expanded="false" aria-controls="menu-principal">
+          <span id="menu-icone" aria-hidden="true">☰</span> Menu
+        </button>
+      </div>
 
       <nav class="navegacao" id="menu-principal" aria-label="Navegação principal">
         <ul class="menu">
@@ -50,7 +64,7 @@
     </div>
   </header>
 
-  <main class="contentor">
+  <main id="conteudo" class="contentor">
     <nav class="trilho" aria-label="Trilho de navegação">
       <a href="index.html">Início</a> / <span>Catálogo</span>
     </nav>
@@ -68,7 +82,6 @@
         </div>
         <div class="campo">
           <label for="marca">Marca</label>
-
           <select id="marca" name="marca">
             <option value="">Todas</option>
           </select>
@@ -92,11 +105,27 @@
             <option value="ano">Mais recentes</option>
           </select>
         </div>
+        <div class="campo">
+          <label for="moeda">Moeda</label>
+          <select id="moeda" name="moeda">
+            <option value="EUR">Euro (€)</option>
+            <option value="USD">Dólar (US$)</option>
+            <option value="CHF">Franco suíço (CHF)</option>
+          </select>
+        </div>
+        <label class="opcao filtros__favoritos">
+          <input type="checkbox" id="so-favoritos" name="favoritos">
+          Só os meus favoritos
+        </label>
       </div>
     </form>
 
-    <p class="contagem" id="contagem" aria-live="polite"></p>
+    <div class="barra-resultados">
+      <p class="contagem" id="contagem" aria-live="polite"></p>
+      <p class="nota-cambio" id="nota-cambio"></p>
+    </div>
 
+    <h2 class="visualmente-oculto">Relógios disponíveis</h2>
     <ul class="grelha-cartoes" id="lista-relogios"></ul>
 
     <noscript>

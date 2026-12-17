@@ -1,4 +1,5 @@
-// Menu para ecrãs pequenos
+// MENU — em ecrãs pequenos o menu fica escondido atrás do botão "☰ Menu".
+// aria-expanded diz aos leitores de ecrã se está aberto; o CSS mostra-o com a classe navegacao--aberta.
 const botao = document.querySelector("#menu-botao");
 const menu = document.querySelector("#menu-principal");
 const icone = document.querySelector("#menu-icone");

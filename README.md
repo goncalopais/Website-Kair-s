@@ -1,147 +1,90 @@
 # Kairós — Alta Relojoaria
 
+Plataforma de compra e venda de relógios de alta relojoaria em segunda mão e de colecionador. Cada relógio é autenticado por relojoeiros antes de ser publicado, com ficha técnica completa e garantia de 24 meses. O nome vem do grego *kairós*, "o momento certo".
 
-> **Desenvolvimento para a Web** · Licenciatura em Ciência de Dados para a Gestão · 2026/2027
+**Grupo:** 2024132104 — Gonçalo Pais · 2024142399 — Henrique Lopes
 
-Entrega 1: Identificação do projeto · Entrega 2: Website responsivo
+**Site publicado:** https://goncalopais.github.io/Website-Kair-s/
 
-## 1. Grupo
+Projeto de **Desenvolvimento para a Web** · Licenciatura em Ciência de Dados para a Gestão · 2026/2027.
+Feito em HTML, CSS e JavaScript, sem frameworks (não usa Tailwind), com PHP e SQLite para a base de dados.
 
-- Gonçalo Pais: 2024132104
+![Logótipo Kairós](img/logotipo.png)
 
-- Henrique Lopes: 2024142399
-
-
-## 2. Projeto
-
-**Kairós** é uma plataforma online de compra e venda de relógios de alta relojoaria em segunda mão e de colecionador.
-
-Nasce para dar confiança a um mercado onde a autenticidade, o estado e o preço justo são difíceis de verificar: cada relógio é inspecionado e autenticado por relojoeiros antes de ser publicado, com ficha técnica completa, fotografias reais e histórico.
-
-O nome vem do grego *kairós*, que significa, "o momento certo" , a ideia de que cada relógio tem o seu momento para mudar de pulso.
-
-## Website (Entrega 2)
-
-**Ver online:** https://goncalopais.github.io/Website-Kair-s/
-
-Três páginas completas, em HTML, CSS e JavaScript (sem frameworks), seguindo a estrutura dada nas aulas (exemplo *Sistema Solar*):
+## Páginas
 
 | Página | Ficheiro | Conteúdo |
 |---|---|---|
-| Início | [`index.html`](index.html) | Hero, marcas em destaque, novidades (cartões), autenticação em números (ícones SVG), chamada para vender e newsletter |
-| Catálogo | [`catalogo.html`](catalogo.html) | Cartões criados com JavaScript a partir de um array, com pesquisa, filtro por marca e preço e ordenação |
-| Relógio | [`relogio.html`](relogio.html?id=rolex-submariner-date) | Artigo + barra lateral com ficha técnica, índice com âncoras, formulário de proposta validado só com HTML e CSS, e relógios semelhantes |
+| Início | [`index.html`](index.html) | Destaque, marcas, novidades, autenticação em números, vender e newsletter |
+| Catálogo | [`catalogo.html`](catalogo.html) | Pesquisa, filtros, ordenação, favoritos e conversor de moeda |
+| Relógio | [`relogio.html`](relogio.html?id=rolex-submariner-date) | Ficha técnica, favorito, conversor de moeda, proposta de compra e relógios semelhantes |
+| Admin | [`admin/`](admin/) | Área reservada (PHP): ver as propostas e aceitá-las ou recusá-las |
 
-**Responsividade** (*mobile first*, com Flexbox, CSS Grid e *media queries* nos mesmos pontos do Tailwind):
+## Interatividade
 
-- **Telemóvel:** botão "☰ Menu" (js/menu.js), cartões numa coluna, artigo e ficha técnica empilhados.
-- **sm (≥ 640 px):** cartões em 2 colunas.
-- **md (≥ 768 px):** menu sempre visível em linha, hero em 2 colunas, campos dos formulários lado a lado.
-- **lg (≥ 1024 px):** cartões em 3 ou 4 colunas, filtros numa linha, artigo + barra lateral fixa (*sticky*).
+- **Menu no telemóvel** (`js/menu.js`): o botão "☰ Menu" abre e fecha a navegação.
+- **Catálogo** (`js/catalogo.js`): os cartões são criados a partir do array de `js/relogios.js`; pesquisa, filtro por marca e preço, ordenação e "Só os meus favoritos".
+- **Favoritos** (`js/favoritos.js`): o coração guarda o relógio no `localStorage`; o número aparece no cabeçalho.
+- **Conversor de moeda** (`js/moeda.js`): preços em euros, dólares ou francos suíços, com os câmbios do dia da API [Frankfurter](https://www.frankfurter.app/) (Banco Central Europeu).
+- **Página do relógio** (`js/relogio.js`): lê o `id` do endereço e mostra os dados desse relógio.
+- **Proposta de compra** (`js/proposta.js` + `proposta.php`): validação em JavaScript (o valor tem de estar entre 70% e 100% do preço) e envio com `fetch`; o PHP volta a validar e guarda a proposta na base de dados.
+- **Newsletter** (`js/newsletter.js` + `newsletter.php`): confirmação sem mudar de página; o email fica guardado na base de dados.
 
-Para ver no computador, basta abrir o `index.html` no browser.
+## Capturas
 
-### Capturas
+| Telemóvel | Computador |
+|---|---|
+| <img src="capturas/inicio-mobile.png" alt="Página inicial no telemóvel" width="220"> | <img src="capturas/inicio-desktop.png" alt="Página inicial no computador" width="520"> |
+| <img src="capturas/catalogo-mobile.png" alt="Catálogo no telemóvel" width="220"> | <img src="capturas/catalogo-desktop.png" alt="Catálogo no computador" width="520"> |
+| <img src="capturas/relogio-mobile.png" alt="Página do relógio no telemóvel" width="220"> | <img src="capturas/relogio-desktop.png" alt="Página do relógio no computador" width="520"> |
+
+As capturas de cada interação, antes e depois, estão em [`capturas/entrega3/`](capturas/entrega3/).
+
+## Base de dados
+
+SQLite, com quatro tabelas: `marcas`, `relogios`, `propostas` e `subscritores` (esquema em [`docs/esquema-bd.png`](docs/esquema-bd.png), ficheiro editável [`docs/esquema-bd.drawio`](docs/esquema-bd.drawio)).
+
+![Esquema da base de dados](docs/esquema-bd.png)
+
+O GitHub Pages só serve ficheiros estáticos: lá o site funciona todo, mas as propostas e a newsletter não ficam guardadas. Para usar a base de dados, correr o site no computador com o servidor do PHP:
+
+```
+php bd/criar-bd.php          # cria bd/kairos.sqlite com os dados iniciais
+php -S localhost:8000        # na pasta do site; depois abrir http://localhost:8000
+```
+
+Área de administração: http://localhost:8000/admin/ · dados de teste `admin@kairos.pt` / `kairos2026`.
+
+## Estrutura de pastas
+
+```
+├── index.html, catalogo.html, relogio.html
+├── proposta.php, newsletter.php   Recebem os formulários e escrevem na base de dados
+├── admin/                         Área reservada (entrar, propostas, sair)
+├── bd/                            esquema.sql, dados.sql, criar-bd.php, ligacao.php, kairos.sqlite
+├── css/estilos.css                Mobile first; pontos de quebra 640, 768 e 1024 px
+├── js/                            menu, relogios (dados), catalogo, relogio, favoritos, moeda, proposta, newsletter
+├── img/                           Logótipo, favicons, fotografias dos relógios (WebP 400/800 px) e ícones
+├── docs/                          Esquemas do draw.io (páginas e base de dados)
+└── capturas/                      Capturas de ecrã
+```
+
+## Esquemas (Entrega 1)
+
+Feitos no draw.io com a biblioteca Mockups: [`docs/kairos-esquemas.drawio`](docs/kairos-esquemas.drawio).
 
 | Telemóvel | Desktop |
 |---|---|
-| <img src="capturas/inicio-mobile.png" width="220"> | <img src="capturas/inicio-desktop.png" width="520"> |
-| <img src="capturas/catalogo-mobile.png" width="220"> | <img src="capturas/catalogo-desktop.png" width="520"> |
-| <img src="capturas/relogio-mobile.png" width="220"> | <img src="capturas/relogio-desktop.png" width="520"> |
+| <img src="docs/inicio-mobile.png" alt="Esquema da página inicial no telemóvel" width="220"> | <img src="docs/inicio-desktop.png" alt="Esquema da página inicial no computador" width="520"> |
+| <img src="docs/catalogo-mobile.png" alt="Esquema do catálogo no telemóvel" width="220"> | <img src="docs/catalogo-desktop.png" alt="Esquema do catálogo no computador" width="520"> |
 
-## 3. Estrutura do website
+## Imagens
 
+As fotografias dos relógios são imagens de produto das próprias marcas (Rolex, Omega, Patek Philippe, Audemars Piguet, Cartier, IWC, Jaeger-LeCoultre, Tudor, Grand Seiko e Breitling), usadas apenas neste trabalho académico. Estão em WebP, em dois tamanhos (400 e 800 px), e o `srcset` deixa o browser escolher o mais leve.
 
-```
-Menu: Início | Comprar | Vender | Marcas | Autenticação | Sobre nós | Contactos
+## Referências
 
-Início .................. destaques, novidades e pesquisa
- ├── Comprar ............ grelha de relógios com filtros
- │    └── Detalhe ....... fotos, ficha técnica e preço
- ├── Vender ............. formulário de avaliação
- ├── Marcas ............. lista de marcas A–Z
- ├── Autenticação ....... processo e garantia
- ├── Sobre nós .......... história e equipa
- ├── Contactos .......... morada, mapa e formulário
- └── Conta .............. login, favoritos e propostas
-```
-
-## 4. Conteúdos / funcionalidades
-
-### Básicos
-
-- **Páginas responsivas** (mobile, tablet, desktop) com menu adaptável e navegação comum a todo o site.
-- **Catálogo** de relógios gerado a partir de dados (JSON), com pesquisa por texto, filtros e ordenação.
-- **Página de detalhe** de cada relógio: galeria, ficha técnica, estado, preço e contacto.
-- **Formulário "Vender"** com validação dos campos e envio de fotografias.
-- **Página de contactos** com formulário validado e mapa incorporado.
-- **Páginas informativas:** Marcas, Autenticação e Sobre nós.
-
-### Extras
-
-- **Conta de utilizador** (registo/login) com lista de favoritos.
-- **Propostas de preço** ao vendedor e área "Os meus anúncios".
-- **Comparador** de dois ou três relógios lado a lado.
-- **Carrinho e checkout** simulado com reserva do relógio.
-- **Conversor de moeda** (EUR/USD/CHF) e versão PT/EN.
-- **Modo escuro** e alertas por email para novas entradas de um modelo.
-
-## 5. Esquemas
-
-
-Feitos no [draw.io](https://app.diagrams.net) com a biblioteca de formas **Mockup**.
-Ficheiro editável: [`Mockup/kairos-esquemas.drawio`](Mockup/kairos-esquemas.drawio) (4 separadores).
-
-### Página inicial · Mobile
-
-Menu (☰), logótipo e pesquisa; imagem de destaque com "Explorar catálogo" e "Vender o meu relógio"; pesquisa; marcas em destaque (deslizante); novidades em 2 colunas; "Como funciona" em 3 passos; newsletter e rodapé.
-
-<img src="Mockup/inicio-mobile.png" alt="Página inicial · Mobile" width="320">
-
-### Página inicial · Desktop
-
-Navegação completa com Pesquisa, Favoritos e Conta; destaque em largura total; pesquisa com filtros de marca e preço; 6 marcas em destaque; 4 novidades; "Como funciona" em 3 passos; newsletter e rodapé.
-
-![Página inicial · Desktop](Mockup/inicio-desktop.png)
-
-### Catálogo (Comprar) · Mobile
-
-Caminho (Início › Comprar) e nº de resultados; pesquisa; botões "Filtros" (abre um painel por cima da grelha) e "Ordenar"; filtros ativos removíveis; grelha de 2 colunas com favoritos; "Carregar mais".
-
-<img src="Mockup/catalogo-mobile.png" alt="Catálogo · Mobile" width="320">
-
-### Catálogo (Comprar) · Desktop
-
-Pesquisa, ordenação e vista grelha/lista; filtros ativos removíveis; painel lateral de filtros (marca, estado, material, preço, ano, caixa e papéis); grelha de 3×3 relógios com favoritos; paginação.
-
-![Catálogo · Desktop](Mockup/catalogo-desktop.png)
-
-## 6. Referências
-
-- [Chrono24](https://www.chrono24.pt) — maior marketplace de relógios; referência para filtros detalhados e ficha técnica.
-- [Watchfinder & Co.](https://www.watchfinder.co.uk) — fluxo de venda com avaliação e destaque dado à autenticação.
-- [The 1916 Company](https://www.the1916company.com) — apresentação premium do catálogo e página de detalhe.
-- [Bob's Watches](https://www.bobswatches.com) — transparência de preços e comparação de compra/venda.
-- [Hodinkee](https://www.hodinkee.com) — tipografia, fotografia e tom editorial do segmento de luxo.
-
-## Organização do repositório
-
-```
-├── index.html            Página inicial
-├── catalogo.html         Catálogo com pesquisa e filtros
-├── relogio.html          Página de um relógio (relogio.html?id=...)
-├── css/
-│   └── estilos.css       Estilos (mobile first + media queries)
-├── js/
-│   ├── menu.js           Botão do menu em ecrãs pequenos
-│   ├── relogios.js       Dados (array de relógios) e função criarCartao()
-│   ├── catalogo.js       Mostra e filtra os relógios no catálogo
-│   └── relogio.js        Preenche a página de um relógio
-├── img/
-│   ├── relogios/         Ilustrações SVG dos relógios
-│   ├── icones/           Ícones SVG da ficha técnica
-│   └── favicon.svg
-├── capturas/             Capturas de ecrã (telemóvel e desktop)
-├── Mockup/               Esquemas do draw.io (Entrega 1)
-└── README.md
-```
+- [Chrono24](https://www.chrono24.pt) — filtros detalhados e ficha técnica.
+- [Watchfinder & Co.](https://www.watchfinder.co.uk) — fluxo de venda e destaque dado à autenticação.
+- [The 1916 Company](https://www.the1916company.com) — apresentação premium do catálogo.
+- [Hodinkee](https://www.hodinkee.com) — tipografia e tom editorial do segmento de luxo.

@@ -1,4 +1,9 @@
-// Dados dos relógios
+// DADOS DOS RELÓGIOS — o "catálogo" que o JavaScript usa para desenhar as páginas.
+// Cada relógio é um objeto; o "id" é também o nome das fotografias (img/relogios/<id>-400.webp e -800.webp)
+// e o "codigo" da tabela relogios na base de dados (por isso o PHP encontra o mesmo relógio).
+// Este ficheiro tem ainda 3 funções usadas pelo catálogo e pela página do relógio.
+// Precisa de estar DEPOIS de moeda.js e favoritos.js no HTML (usa moeda, taxas e eFavorito).
+
 const relogios = [
   {
     id: "rolex-submariner-date",
@@ -287,16 +292,25 @@ const relogios = [
   },
 ];
 
-// 13900 → "13 900 €"
-function formatarPreco(valor) {
-  return valor.toLocaleString("pt-PT", {
+// 13900 → "13 900 €" (ou em US$ / CHF, conforme a moeda escolhida em js/moeda.js)
+function formatarPreco(valorEmEuros) {
+  return (valorEmEuros * taxas[moeda]).toLocaleString("pt-PT", {
     style: "currency",
-    currency: "EUR",
+    currency: moeda,
     maximumFractionDigits: 0,
   });
 }
 
-// Cria o cartão de um relógio
+// Fotografia de um relógio em dois tamanhos: o browser escolhe pelo srcset/sizes
+// (no telemóvel descarrega a de 400 px, num ecrã grande a de 800 px)
+function imagemRelogio(relogio, tamanhos, atributos) {
+  return `<img src="img/relogios/${relogio.id}-400.webp"
+               srcset="img/relogios/${relogio.id}-400.webp 400w, img/relogios/${relogio.id}-800.webp 800w"
+               sizes="${tamanhos}"
+               alt="Fotografia do relógio ${relogio.marca} ${relogio.modelo}" width="800" height="800" ${atributos}>`;
+}
+
+// Cria o cartão (<li>) de um relógio, usado no catálogo e nos "semelhantes"
 function criarCartao(relogio) {
   const selo = relogio.novidade ? `<span class="cartao__selo">Novidade</span>` : "";
   const extra = relogio.caixaPapeis ? "Caixa e papéis" : relogio.estado;
@@ -305,10 +319,13 @@ function criarCartao(relogio) {
   cartao.innerHTML = `
     <article class="cartao">
       <div class="cartao__topo">
-        <img src="img/relogios/${relogio.id}.svg"
-             alt="Ilustração do relógio ${relogio.marca} ${relogio.modelo}"
-             class="cartao__imagem" width="400" height="400" loading="lazy">
+        ${imagemRelogio(relogio, "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw", 'class="cartao__imagem" loading="lazy"')}
         ${selo}
+        <button type="button" class="botao-favorito" data-id="${relogio.id}"
+                aria-pressed="${eFavorito(relogio.id)}"
+                aria-label="Guardar ${relogio.marca} ${relogio.modelo} nos favoritos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.8 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.3 0 5.6 3.2 4.4 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+        </button>
       </div>
       <div class="cartao__corpo">
         <h3>${relogio.marca} · ${relogio.modelo}</h3>
@@ -320,6 +337,11 @@ function criarCartao(relogio) {
       </div>
     </article>
   `;
+
+  // Clique no coração deste cartão
+  cartao.querySelector(".botao-favorito").addEventListener("click", () => {
+    clicarFavorito(relogio.id);
+  });
 
   return cartao;
 }

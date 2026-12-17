@@ -4,19 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Compra e venda de relógios de alta relojoaria em segunda mão, autenticados por relojoeiros.">
-  <title>Kairós | Alta Relojoaria</title>
+  <title>Início | Kairós</title>
+  <link rel="icon" href="img/favicon-32.png" type="image/png">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@200;400;600;700&display=swap">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;600&display=swap">
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/menu.js" defer></script>
+  <script src="js/favoritos.js" defer></script>
+  <script src="js/newsletter.js" defer></script>
 </head>
 <body>
+  <a href="#conteudo" class="saltar">Saltar para o conteúdo</a>
 
   <!-- Cabeçalho -->
   <header class="cabecalho" id="topo">
     <div class="contentor cabecalho__interior">
-      <a href="index.html" class="logo" aria-label="Kairós, página inicial">
+      <a href="index.html" class="logo">
         <svg class="logo__simbolo" viewBox="-80 -80 160 160" aria-hidden="true">
           <circle r="74" fill="none" stroke="#c9a961" stroke-width="3"/>
           <g stroke="#c9a961" stroke-width="2.4"><line x1="0.0" y1="-58.0" x2="0.0" y2="-66.0"/><line x1="29.0" y1="-50.2" x2="33.0" y2="-57.2"/><line x1="50.2" y1="-29.0" x2="57.2" y2="-33.0"/><line x1="58.0" y1="-0.0" x2="66.0" y2="-0.0"/><line x1="50.2" y1="29.0" x2="57.2" y2="33.0"/><line x1="29.0" y1="50.2" x2="33.0" y2="57.2"/><line x1="0.0" y1="58.0" x2="0.0" y2="66.0"/><line x1="-29.0" y1="50.2" x2="-33.0" y2="57.2"/><line x1="-50.2" y1="29.0" x2="-57.2" y2="33.0"/><line x1="-58.0" y1="0.0" x2="-66.0" y2="0.0"/><line x1="-50.2" y1="-29.0" x2="-57.2" y2="-33.0"/><line x1="-29.0" y1="-50.2" x2="-33.0" y2="-57.2"/></g>
@@ -28,12 +34,20 @@
         <span>
           <span class="logo__nome">KAIRÓS</span>
           <span class="logo__assinatura">ALTA RELOJOARIA</span>
+          <span class="visualmente-oculto">(página inicial)</span>
         </span>
       </a>
 
-      <button type="button" class="menu-botao" id="menu-botao" aria-expanded="false" aria-controls="menu-principal">
-        <span id="menu-icone" aria-hidden="true">☰</span> Menu
-      </button>
+      <div class="cabecalho__acoes">
+        <a href="catalogo.html?favoritos=1" class="cabecalho__favoritos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.8 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.3 0 5.6 3.2 4.4 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+          <span class="visualmente-oculto">Favoritos:</span>
+          <span id="contador-favoritos">0</span>
+        </a>
+        <button type="button" class="menu-botao" id="menu-botao" aria-expanded="false" aria-controls="menu-principal">
+          <span id="menu-icone" aria-hidden="true">☰</span> Menu
+        </button>
+      </div>
 
       <nav class="navegacao" id="menu-principal" aria-label="Navegação principal">
         <ul class="menu">
@@ -48,7 +62,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="conteudo">
     <!-- Destaque -->
     <section class="hero">
       <div class="contentor hero__grelha">
@@ -66,9 +80,11 @@
           </div>
         </div>
 
-        <img src="img/relogios/destaque-angulo.svg"
-             alt="Ilustração de um relógio Audemars Piguet Royal Oak com mostrador azul"
-             class="hero__imagem" width="400" height="400">
+        <img src="img/relogios/audemars-piguet-royal-oak-800.webp"
+             srcset="img/relogios/audemars-piguet-royal-oak-400.webp 400w, img/relogios/audemars-piguet-royal-oak-800.webp 800w"
+             sizes="(min-width: 768px) 40vw, 70vw"
+             alt="Fotografia do relógio Audemars Piguet Royal Oak com mostrador azul"
+             class="hero__imagem" width="800" height="800" fetchpriority="high">
       </div>
     </section>
 
@@ -98,8 +114,14 @@
         <div class="grelha-cartoes grelha-cartoes--4">
           <article class="cartao">
             <div class="cartao__topo">
-              <img src="img/relogios/tudor-black-bay-58.svg" alt="Ilustração do relógio Tudor Black Bay 58" class="cartao__imagem" width="400" height="400" loading="lazy">
+              <img src="img/relogios/tudor-black-bay-58-400.webp"
+                   srcset="img/relogios/tudor-black-bay-58-400.webp 400w, img/relogios/tudor-black-bay-58-800.webp 800w"
+                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                   alt="Fotografia do relógio Tudor Black Bay 58" class="cartao__imagem" width="800" height="800" loading="lazy">
               <span class="cartao__selo">Novidade</span>
+              <button type="button" class="botao-favorito" data-id="tudor-black-bay-58" aria-pressed="false" aria-label="Guardar Tudor Black Bay 58 nos favoritos">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.8 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.3 0 5.6 3.2 4.4 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+              </button>
             </div>
             <div class="cartao__corpo">
               <h3>Tudor · Black Bay 58</h3>
@@ -113,8 +135,14 @@
 
           <article class="cartao">
             <div class="cartao__topo">
-              <img src="img/relogios/rolex-submariner-date.svg" alt="Ilustração do relógio Rolex Submariner Date" class="cartao__imagem" width="400" height="400" loading="lazy">
+              <img src="img/relogios/rolex-submariner-date-400.webp"
+                   srcset="img/relogios/rolex-submariner-date-400.webp 400w, img/relogios/rolex-submariner-date-800.webp 800w"
+                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                   alt="Fotografia do relógio Rolex Submariner Date" class="cartao__imagem" width="800" height="800" loading="lazy">
               <span class="cartao__selo">Novidade</span>
+              <button type="button" class="botao-favorito" data-id="rolex-submariner-date" aria-pressed="false" aria-label="Guardar Rolex Submariner Date nos favoritos">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.8 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.3 0 5.6 3.2 4.4 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+              </button>
             </div>
             <div class="cartao__corpo">
               <h3>Rolex · Submariner Date</h3>
@@ -128,8 +156,14 @@
 
           <article class="cartao">
             <div class="cartao__topo">
-              <img src="img/relogios/omega-speedmaster-moonwatch.svg" alt="Ilustração do relógio Omega Speedmaster Moonwatch" class="cartao__imagem" width="400" height="400" loading="lazy">
+              <img src="img/relogios/omega-speedmaster-moonwatch-400.webp"
+                   srcset="img/relogios/omega-speedmaster-moonwatch-400.webp 400w, img/relogios/omega-speedmaster-moonwatch-800.webp 800w"
+                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                   alt="Fotografia do relógio Omega Speedmaster Moonwatch" class="cartao__imagem" width="800" height="800" loading="lazy">
               <span class="cartao__selo">Novidade</span>
+              <button type="button" class="botao-favorito" data-id="omega-speedmaster-moonwatch" aria-pressed="false" aria-label="Guardar Omega Speedmaster Moonwatch nos favoritos">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.8 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.3 0 5.6 3.2 4.4 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+              </button>
             </div>
             <div class="cartao__corpo">
               <h3>Omega · Speedmaster Moonwatch</h3>
@@ -143,8 +177,14 @@
 
           <article class="cartao">
             <div class="cartao__topo">
-              <img src="img/relogios/patek-philippe-calatrava.svg" alt="Ilustração do relógio Patek Philippe Calatrava" class="cartao__imagem" width="400" height="400" loading="lazy">
+              <img src="img/relogios/patek-philippe-calatrava-400.webp"
+                   srcset="img/relogios/patek-philippe-calatrava-400.webp 400w, img/relogios/patek-philippe-calatrava-800.webp 800w"
+                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                   alt="Fotografia do relógio Patek Philippe Calatrava" class="cartao__imagem" width="800" height="800" loading="lazy">
               <span class="cartao__selo">Novidade</span>
+              <button type="button" class="botao-favorito" data-id="patek-philippe-calatrava" aria-pressed="false" aria-label="Guardar Patek Philippe Calatrava nos favoritos">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.8 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.3 0 5.6 3.2 4.4 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+              </button>
             </div>
             <div class="cartao__corpo">
               <h3>Patek Philippe · Calatrava</h3>
@@ -213,15 +253,15 @@
         <h2 class="seccao__titulo">Peças raras, em primeira mão</h2>
         <p class="seccao__intro">Receba as novas entradas antes de chegarem ao catálogo. Um email por semana, no máximo.</p>
 
-        <form class="newsletter" action="index.html" method="get">
+        <form class="newsletter" id="form-newsletter" action="newsletter.php" method="post" novalidate>
           <div class="campo">
             <label for="email-newsletter">Email</label>
-
             <input type="email" id="email-newsletter" name="email" placeholder="Ex: maria@exemplo.pt" autocomplete="email" required>
             <small class="ajuda">Escreva um email válido.</small>
           </div>
           <button type="submit" class="botao botao--escuro">Subscrever</button>
         </form>
+        <p class="mensagem" id="mensagem-newsletter" role="status" aria-live="polite" hidden></p>
       </div>
     </section>
   </main>
